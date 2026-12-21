@@ -1,5 +1,6 @@
 import json
 import os
+import re
 
 
 def ok(p):
@@ -35,6 +36,11 @@ for name in ("manifest.json", "manifest.webmanifest"):
 if os.path.exists("index.html"):
     html = open("index.html", encoding="utf-8").read()
     html = html.replace("./manifest.webmanifest", "./manifest.json")
+    # 图标改成同源本地文件：iOS/安卓添加到主屏时才能正确取图标
+    html = html.replace("https://aka.doubaocdn.com/s/KLI4bATZlO", "./icon192.png")
+    html = html.replace("https://aka.doubaocdn.com/s/cORPSJzHa5", "./icon512.png")
+    html = html.replace("https://aka.doubaocdn.com/s/OZ1lJ57BVU", "./icon512.png")
+    html = re.sub(r'<link rel="manifest"[^>]*>', '<link rel="manifest" href="./manifest.json">', html)
     open("index.html", "w", encoding="utf-8").write(html)
 
 print("icons:", [i["src"] for i in icons])
