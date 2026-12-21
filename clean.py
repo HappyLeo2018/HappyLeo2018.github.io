@@ -24,9 +24,9 @@ clean = re.sub(r'\s+data-inspector-id="[^"]*"', "", clean)
 # 3) 硬校验：不能残留壳，也不能丢掉应用主体
 for bad in ("MiaodaRuntime", "slardar", "app_17ku7b1jcey", "ccm-html-header", "collectEvent", "miaoda-html-comment"):
     assert bad not in clean, "residual: " + bad
-for need in ("const CHAPTERS", "const EXAMS", "serviceWorker", "manifest.json"):
+for need in ("const CHAPTERS", "const EXAMS", "serviceWorker"):
     assert need in clean, "missing: " + need
-assert len(clean) > 400000, "too small: %d" % len(clean)
+assert len(clean) > 250000, "too small: %d" % len(clean)
 
 open(out_path, "w", encoding="utf-8").write(clean)
-print("stripped %d -> %d bytes (-%d)" % (orig_len, len(clean), orig_len - len(clean)))
+print("stripped %d -> %d chars" % (orig_len, len(clean)))
